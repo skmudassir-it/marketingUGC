@@ -1,0 +1,70 @@
+@import "tailwindcss";
+
+@theme {
+    --color-primary: #6366f1;
+    --color-secondary: #8b5cf6;
+    --color-text-main: #0f172a;
+    --color-text-muted: #64748b;
+    --radius-xl: 24px;
+    --radius-lg: 16px;
+    --radius-md: 12px;
+    --background-image-grad-hero: linear-gradient(135deg, #fff1f1 0%, #fffbeb 100%);
+    --background-image-grad-brand: linear-gradient(135deg, #ef4444 0%, #f59e0b 100%);
+}
+
+@layer base {
+    :root {
+        --primary: #6366f1;
+        --secondary: #8b5cf6;
+        --text-main: #0f172a;
+        --text-muted: #64748b;
+        --transition: all 0.3s ease;
+    }
+
+    body {
+        font-family: 'Inter', sans-serif;
+        color: var(--text-main);
+        background: #fff;
+        scroll-behavior: smooth;
+    }
+}
+
+/* Glass effect utility */
+.glass {
+    background: rgba(255, 255, 255, 0.7);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+@keyframes scroll-wheel {
+    0% {
+        transform: translate(-50%, 0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translate(-50%, 20px);
+        opacity: 0;
+    }
+}
+
+.animate-scroll-wheel {
+    animation: scroll-wheel 2s infinite;
+}
+
+@keyframes slide-up {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.animate-slide-up {
+    animation: slide-up 0.5s ease;
+}
