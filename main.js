@@ -12,7 +12,8 @@ import {
     signInWithPopup,
     RecaptchaVerifier,
     signInWithPhoneNumber,
-    signOut
+    signOut,
+    sendPasswordResetEmail
 } from "firebase/auth";
 import { doc, getDoc, setDoc, updateDoc, onSnapshot } from "firebase/firestore";
 
@@ -140,6 +141,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const trigger = document.getElementById('login-trigger');
     const closeBtn = document.getElementById('close-login');
     const loginForm = document.getElementById('login-form');
+
+    trigger?.addEventListener('click', () => finalToggleModal(true));
+    closeBtn?.addEventListener('click', () => finalToggleModal(false));
+    modal?.addEventListener('click', (e) => {
+        if (e.target === modal) finalToggleModal(false);
+    });
 
     const toggleModal = (show) => {
         if (show) {
@@ -333,11 +340,17 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
     // Forgot Password Handler
-    document.getElementById('reset-submit')?.addEventListener('click', () => {
+    document.getElementById('reset-submit')?.addEventListener('click', async () => {
         const email = document.getElementById('reset-email').value;
         if (!email) return alert('Please enter your email.');
-        alert(`Password reset link sent to ${email}!`);
-        showView(loginView);
+
+        try {
+            await sendPasswordResetEmail(auth, email);
+            alert(`Password reset link sent to ${email}!`);
+            showView(loginViewLayout);
+        } catch (error) {
+            alert("Reset Error: " + error.message);
+        }
     });
 
     const landingView = document.getElementById('landing-view');
